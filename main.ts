@@ -8,7 +8,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -67,8 +67,9 @@ for (const shot of shots) {
   if (size > MAX_SCREENSHOT_BYTES) throw new Error(`screenshot ${shot} is ${size} bytes, over the cap of ${MAX_SCREENSHOT_BYTES}`);
 }
 
-// Clear the output first so a second run writes exactly the same bytes.
-rmSync(outDir, { recursive: true, force: true });
+// Never clear the output directory itself: the grader mounts /output as a
+// volume, and removing a mount point throws EBUSY (Device or resource
+// busy). Just make sure it exists; cpSync overwrites on a repeat run.
 mkdirSync(outDir, { recursive: true });
 cpSync(appDir, join(outDir, "app"), { recursive: true });
 cpSync(shotsDir, join(outDir, "screenshots"), { recursive: true });
