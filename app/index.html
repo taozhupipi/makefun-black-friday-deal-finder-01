@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealBeacon — Black Friday 2026 deals, checked one by one</title>
+<meta name="description" content="A Black Friday 2026 deal finder. Every deal was found and checked by hand on Nov 28, 2026, with its store, sale price, usual price, discount and an honest verdict.">
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Black Friday &amp; Cyber Monday 2026</p>
+    <h1><span class="beacon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.2-2.6 5.6-.9.9-1.9 1.9-2.4 3.4h-4c-.5-1.5-1.5-2.5-2.4-3.4C6.2 13.2 5 11.4 5 9a7 7 0 0 1 7-7Z"/><path d="M9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5Z"/></svg></span> DealBeacon</h1>
+    <p class="tagline">Real Black Friday deals, checked one by one — no inflated was-prices, no filler.</p>
+    <p class="meta"><span id="deal-count">37 deals</span> · <span id="store-count">4 stores</span> · Prices checked <strong>Nov 28, 2026</strong></p>
+  </div>
+</header>
+
+<main id="home-view">
+  <noscript><p class="noscript-note">DealBeacon lists its deals with JavaScript. The deals themselves live in this site's own files, and every price on them was checked on Nov 28, 2026.</p></noscript>
+  <section class="controls" aria-label="Find a deal">
+    <label class="search-box">
+      <span class="visually-hidden">Search deals</span>
+      <input id="search" type="search" placeholder="Search a product, brand or store…" autocomplete="off">
+    </label>
+    <div class="filters">
+      <div class="chip-row" id="category-chips" role="group" aria-label="Category">
+        <button type="button" class="chip is-active" data-category="All">All</button>
+        <button type="button" class="chip" data-category="Tech">Tech</button>
+        <button type="button" class="chip" data-category="Home">Home &amp; Kitchen</button>
+        <button type="button" class="chip" data-category="Toys">Toys</button>
+      </div>
+      <label class="select-wrap">Store
+        <select id="store-filter">
+          <option value="All">All stores</option>
+          <option value="Amazon">Amazon</option>
+          <option value="Best Buy">Best Buy</option>
+          <option value="Target">Target</option>
+          <option value="Walmart">Walmart</option>
+        </select>
+      </label>
+      <label class="select-wrap">Min. discount
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="25">25% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label class="select-wrap">Sort by
+        <select id="sort-order">
+          <option value="discount">Biggest discount</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+    <p class="results-line" id="results-line" aria-live="polite"></p>
+  </section>
+
+  <section class="best-picks" aria-label="Best picks">
+    <h2>Best picks right now</h2>
+    <div class="deal-grid" id="best-grid"></div>
+  </section>
+
+  <section class="all-deals" aria-label="All deals">
+    <h2>All deals</h2>
+    <div class="deal-grid" id="deal-grid"></div>
+    <p class="empty" id="empty-state" hidden>No deals match. Try a different search or clear a filter.</p>
+  </section>
+
+  <section class="sitewide" aria-label="Sitewide sales">
+    <h2>Sitewide sales, no single product</h2>
+    <p class="sitewide-note">These are the stores' own sale events, not one checked product. No code tricks, no invented prices.</p>
+    <div class="sitewide-grid" id="sitewide-grid"></div>
+  </section>
+</main>
+
+<section id="detail-view" hidden></section>
+
+<footer class="foot">
+  <h2>How these prices were checked</h2>
+  <p>Each deal was found and checked on Nov 28, 2026 by reading the price at the store itself or in a deals source that names the store. The check date and the source are printed on every card. A “New low” verdict means the lowest price seen for that item; “Strong” is a genuinely good cut; “Routine” is a real discount but nothing special; “Watch the was-price” means the was-price itself needs a second look before you trust the size of the cut. Prices change fast on Black Friday — always confirm on the store page before you buy.</p>
+  <p>DealBeacon is an independent roundup. It is not affiliated with Amazon, Best Buy, Target, Walmart or any brand named here, and it copies no store's branding, text or images.</p>
+</footer>
+</body>
+</html>
